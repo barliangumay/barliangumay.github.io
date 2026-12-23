@@ -32,7 +32,11 @@
 .timeline { border-left: 1px solid var(--color-rule); position: relative; }
 .job.on .node { background: var(--color-cyan); }
 
-.portrait { position: relative; overflow: hidden; }
+/* Four-sided cut as on gonsters.com/about. It straightens on hover. */
+.portrait { position: relative; overflow: clip; clip-path: polygon(0 9%, 92% 0, 100% 100%, 7% 95%); transition: clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.portrait img { transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.portrait:hover { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.portrait:hover img { scale: 1.04; }
 
 /* Skill graph */
 .graph { overflow: visible; }
@@ -65,9 +69,8 @@
     .progress { animation: fill linear both; animation-timeline: scroll(root); }
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .timeline::after { content: ''; position: absolute; top: 0; bottom: 0; left: -2px; width: 3px; background: var(--color-cyan); transform-origin: top; animation: grow linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; }
-    /* A scan line uncovers the portrait. */
-    .portrait img { animation: uncover linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-    .portrait::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--color-cyan); animation: scan linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+    /* The portrait starts tinted and gains its own colour while scrolling in. */
+    .portrait::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: #0b7f8a; mix-blend-mode: color; animation: tint-off linear both; animation-timeline: view(); animation-range: entry 45% cover 48%; }
     .graph { view-timeline: --graph; }
     .graph .edge > path:first-child { animation: trace linear both; animation-timeline: --graph; animation-range: entry 0% entry 80%; }
   }
@@ -79,5 +82,4 @@
 @keyframes drip { from { translate: 0 -100%; } to { translate: 0 200%; } }
 @keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes trace { from { stroke-dashoffset: 1; } }
-@keyframes uncover { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes scan { from { top: 0; } to { top: 100%; } }
+@keyframes tint-off { to { opacity: 0; } }

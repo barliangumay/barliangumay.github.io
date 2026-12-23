@@ -16,9 +16,9 @@ export function HomePage() {
       <Story />
 
       <Section id="about" title={t(ui.aboutTitle)}>
-        <div className="grid gap-8 md:grid-cols-[1fr_14rem]">
+        <div className="grid gap-8 md:grid-cols-[1fr_18rem] md:gap-14">
           <div className="max-w-prose space-y-4">{profile.about.map((p) => <p key={p.en}>{t(p)}</p>)}</div>
-          <div className="portrait w-56 self-start"><img src="/assets/photo.jpg" alt={t(ui.portrait)} width="760" height="960" loading="lazy" className="h-auto w-full" /></div>
+          <div className="portrait w-full max-w-72 justify-self-center self-start"><img src="/assets/photo.jpg" alt={t(ui.portrait)} width="944" height="944" loading="lazy" className="aspect-[4/5] w-full object-cover" /></div>
         </div>
       </Section>
 

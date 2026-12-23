@@ -41,7 +41,13 @@ Facts follow the LinkedIn export of December 2026. The CV in `../index.html` was
 
 ## Deployment
 
-Nothing has been deployed. `barliangumay.com` currently goes through Cloudflare to an nginx server, which also serves `/dashboard`. Pick one of the two options.
+The site is on Cloudflare Pages (project `barliangumay`, https://barliangumay.pages.dev). It is a direct upload, so a `git push` does not deploy:
+
+    npm run build && npm test && npx wrangler pages deploy dist --project-name barliangumay --branch main
+
+`.env.local` must hold `VITE_CONTACT_EMAIL`, or the Contact section has no email address. `DASHBOARD_ORIGIN` is not set, so `/dashboard` answers 503. `barliangumay.com` and `www` are registered on the project; they go live when their DNS records are a proxied CNAME to `barliangumay.pages.dev`.
+
+The options below are kept for reference.
 
 ### A. Keep the current server
 

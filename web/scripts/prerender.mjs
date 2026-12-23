@@ -13,7 +13,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 const write = async (file, body) => { await mkdir(dirname(file), { recursive: true }); await writeFile(file, body) }
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: profile.domain,
-  image: `${profile.domain}/assets/photo.jpg`, jobTitle: 'IT/OT Convergence Engineer',
+  image: `${profile.domain}/assets/portrait.jpg`, jobTitle: 'IT/OT Convergence Engineer',
   worksFor: { '@type': 'Organization', name: 'Siemens Energy' },
   alumniOf: ['Technische Universität Dresden', 'Universitas Gadjah Mada'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
   sameAs: [profile.linkedin, profile.github],
@@ -27,7 +27,7 @@ function page(path, title, description, extra) {
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${profile.domain}/assets/photo.jpg" />
+    <meta property="og:image" content="${profile.domain}/assets/portrait.jpg" />
     ${extra ?? `<link rel="canonical" href="${url}" />
     <meta property="og:url" content="${url}" />`}`
   return template.replace('<!--head-->', () => head).replace('<div id="root"></div>', () => `<div id="root">${render(path)}</div>`)
@@ -43,6 +43,7 @@ await write('dist/404.html', page('/404', 'Page not found', 'Page not found', '<
 let cv = await readFile('../index.html', 'utf8')
 const swap = (from, to) => { if (!cv.includes(from)) throw new Error(`CV source changed, missing: ${from}`); cv = cv.replaceAll(from, () => to) }
 const both = (en, de) => `<span data-lang="en">${en}</span><span data-lang="de" style="display: none;">${de}</span>`
+swap('https://barliangumay.github.io/src/photo.jpg', '/assets/portrait.jpg')
 swap('https://barliangumay.github.io/src/', '/assets/')
 swap('</head>', `<link rel="icon" href="/assets/favicon.ico"><link rel="canonical" href="${profile.domain}/cv">
 <meta name="description" content="Original CV of ${profile.name}, in English and German.">

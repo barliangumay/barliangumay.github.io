@@ -7,6 +7,7 @@ export const profile = {
   email: (import.meta.env.VITE_CONTACT_EMAIL ?? '') as string,
   linkedin: 'https://www.linkedin.com/in/barliangumay',
   github: 'https://github.com/barliangumay',
+  dashboard: 'https://dashboard.barliangumay.com',
   location: l('Duisburg, Germany', 'Duisburg, Deutschland'),
   role: l('IT/OT Convergence Engineer, Siemens Energy', 'IT/OT Convergence Engineer, Siemens Energy'),
   headline: l('From Physical Engineering to Digital Intelligence.', 'Vom physischen Engineering zur digitalen Intelligenz.'),

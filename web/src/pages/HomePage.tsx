@@ -72,7 +72,7 @@ export function HomePage() {
         <p>{t(profile.email ? ui.connectText : ui.connectAlt)}</p>
         {profile.email && <a href={`mailto:${profile.email}`} className="mt-3 inline-block font-display text-2xl break-all underline hover:text-cyan md:text-4xl">{profile.email}</a>}
         <ul className="mt-8 flex flex-wrap gap-3">
-          {[['LinkedIn', profile.linkedin], ['GitHub', profile.github], [t(ui.cv), '/cv']].map(([label, url]) => (
+          {[['LinkedIn', profile.linkedin], ['GitHub', profile.github], ['Side project', profile.dashboard], [t(ui.cv), '/cv']].map(([label, url]) => (
             <li key={url}><a href={url} className="inline-block border border-rule px-5 py-3 hover:border-ink">{label}</a></li>
           ))}
         </ul>
